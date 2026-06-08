@@ -61,7 +61,7 @@ The v3 generation output **is** included directly, since regenerating it takes ~
 
   | phase | source pool (14M) | downsampled (10M) |
   |-------|------------------:|-------------------:|
-  | infant  | 2,360,361 words | 2,360,361 words (full pool — exhausted) |
+  | infant  | 2,360,361 words | 2,360,361 words (full pool, it was getting exhausted due to infant style duplication) |
   | toddler | 4,974,500 words | 3,819,819 words |
   | child   | 4,999,122 words | 3,819,820 words |
   | **total** | | **10,000,000 words** |
