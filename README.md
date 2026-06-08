@@ -74,7 +74,17 @@ Google Drive instead:
 
 **Drive folder: `<paste shareable link here after upload>`**
 
-Includes the baseline models (GPT-2 and BabyLlama-58M architectures) plus the fixed-curriculum
-and adaptive-curriculum checkpoints as each completes. Each model folder contains the standard
-HuggingFace artifacts (`config.json`, `model.safetensors`, tokenizer files) needed to load it
-directly with `AutoModelForCausalLM.from_pretrained(...)`.
+Currently available there:
+- `final_models.tar` — the baseline models (GPT-2 strict-small, GPT-2 strict-small-interaction,
+  BabyLlama-58M)
+- `curriculum_v3_model.tar` — the **fixed-curriculum v3** model
+  (`models/curriculum_babyllama_58m_10M_v3/`), with a checkpoint saved after each
+  curriculum phase: `phase1_infant/`, `phase2_toddler/`, `phase3_child/` (the fully-trained model)
+- `baseline_babyllama_optimizer_checkpoints.tar` *(optional, large)* — intermediate training
+  checkpoints with optimizer state, only needed to resume training rather than for inference/eval
+
+The **adaptive-curriculum** model will be added once that run completes.
+
+Each model folder contains the standard HuggingFace artifacts (`config.json`,
+`model.safetensors`, tokenizer files) needed to load it directly with
+`AutoModelForCausalLM.from_pretrained(...)`.
