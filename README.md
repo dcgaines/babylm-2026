@@ -72,7 +72,7 @@ Model checkpoints are too large for GitHub (some files exceed its 100MB limit â€
 optimizer states up to ~446MB, `model.safetensors` up to ~376MB) and are hosted on
 Google Drive instead:
 
-**Drive folder: `<paste shareable link here after upload>`**
+**Drive folder: [https://drive.google.com/drive/folders/1joK17johBAgg3udaL7y1XiOPwjYWNL0A](https://drive.google.com/drive/folders/1joK17johBAgg3udaL7y1XiOPwjYWNL0A)**
 
 Currently available there:
 - `final_models.tar` â€” the baseline models (GPT-2 strict-small, GPT-2 strict-small-interaction,
