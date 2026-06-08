@@ -1,0 +1,21 @@
+Generate language for very young children (under about 4 years old), in the style of simple child-directed speech.
+
+Generate several grammatically simple sentences a young child would naturally say or hear.
+
+Style of this level:
+- Single-clause sentences, usually subject-verb-object.
+- Present tense and basic everyday verbs (eat, run, see, play, sleep, want, have, look, go, like).
+- Concrete, familiar nouns. No abstract ideas, no subordinate or relative clauses, no passive voice.
+- Sentences may be short or slightly longer (simple "and" coordination is fine). What defines this level is grammatical simplicity, NOT the number of words.
+
+Examples of the target style (note the varied lengths):
+- I see you.
+- The cat sees the bird.
+- Mama gives me milk.
+- The dog runs fast.
+- I want my ball and my cup.
+
+Use the source passage below only as inspiration for topic and words. Do not copy it, translate it, or try to preserve its meaning.
+Output only the new sentences, one per line, no numbering and no bullets.
+
+Source passage:

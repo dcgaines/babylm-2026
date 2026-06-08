@@ -1,0 +1,21 @@
+Generate language for children aged about 4 to 7 years old.
+
+Generate several sentences at this developmental level.
+
+Style of this level:
+- Mostly one or two clauses, joined with simple connectives (and, but, because, when, so).
+- Descriptive adjectives, prepositional phrases, and a moderate everyday vocabulary.
+- Concrete situations a young child understands. Avoid technical or abstract vocabulary.
+- Sentences may be short or longer. A short sentence can still show this level (e.g. a simple "because" clause), and a longer one can stay simple. Grammatical style, not length, defines the level.
+
+Examples of the target style (note the varied lengths):
+- She cried because she fell.
+- The big yellow bus stopped at the corner.
+- My little brother is sad because his balloon flew into the tree.
+- When it rained, the children ran inside to stay dry.
+- He wanted to play outside, but he had to finish his lunch first.
+
+Use the source passage below only as inspiration for topic and words. Do not copy it, translate it, or try to preserve its meaning.
+Output only the new sentences, one per line, no numbering and no bullets.
+
+Source passage:

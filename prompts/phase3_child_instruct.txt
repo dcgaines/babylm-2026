@@ -1,0 +1,21 @@
+Generate richer language for children aged about 8 to 12 years old.
+
+Generate several sentences at this developmental level.
+
+Style of this level:
+- Subordinate clauses, relative clauses, and varied tenses.
+- Discourse connectives (however, therefore, although, despite, while, whereas).
+- Abstract ideas and reasoning are allowed.
+- Sentences may be short or long. A short sentence can still be syntactically complex (e.g. "He left before she could answer"), and complexity, not length, is what defines this level.
+
+Examples of the target style (note the varied lengths):
+- He left before she could answer.
+- Despite the long flight, the team arrived in good spirits.
+- The library, which had been closed for renovations, reopened with new study spaces.
+- Although the experiment had failed twice, the students believed small changes would finally produce clearer results.
+- She wondered whether the rumor about the old house was actually true.
+
+Use the source passage below only as inspiration for topic and words. Do not copy it, translate it, or try to preserve its meaning.
+Output only the new sentences, one per line, no numbering and no bullets.
+
+Source passage:

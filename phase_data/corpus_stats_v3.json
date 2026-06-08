@@ -1,0 +1,27 @@
+{
+  "infant": {
+    "source_file": "phase_data/infant_14M_v3.txt",
+    "source_lines": 427822,
+    "source_words": 2360361,
+    "selected_lines": 427822,
+    "selected_words": 2360361,
+    "output_file": "phase_data/infant_10M_v3.txt"
+  },
+  "toddler": {
+    "source_file": "phase_data/toddler_14M_v3.txt",
+    "source_lines": 567756,
+    "source_words": 4974500,
+    "selected_lines": 435934,
+    "selected_words": 3819819,
+    "output_file": "phase_data/toddler_10M_v3.txt"
+  },
+  "child": {
+    "source_file": "phase_data/child_14M_v3.txt",
+    "source_lines": 346397,
+    "source_words": 4999122,
+    "selected_lines": 264476,
+    "selected_words": 3819820,
+    "output_file": "phase_data/child_10M_v3.txt"
+  },
+  "total_words": 10000000
+}

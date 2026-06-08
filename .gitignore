@@ -1,0 +1,15 @@
+# Trained model checkpoints — too large for GitHub (some files >100MB).
+# Hosted on Google Drive instead — see README.md for the link.
+models/
+
+# Raw corpus — regenerate with: python scripts/01_download.py
+data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# OS junk
+.DS_Store
