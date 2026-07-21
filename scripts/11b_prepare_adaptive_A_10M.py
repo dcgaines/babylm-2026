@@ -1,14 +1,20 @@
 """
 11b_prepare_adaptive_A_10M.py
 
-Split each phase_data/{phase}_10M_v2.txt 50/50 to create A-subphase training data
+Split each phase_data/{phase}_10M_v3.txt 50/50 to create A-subphase training data
 for the adaptive curriculum (script 12). The B half is generated iteratively
-by the dual teacher during training.
+by the dual teacher during training, so total exposure stays at 10M words.
+
+v3 phase totals (corpus_stats_v3.json):
+  infant  2,360,361  ->  A 1,180,180  +  B 1,180,181
+  toddler 3,819,819  ->  A 1,909,909  +  B 1,909,910
+  child   3,819,820  ->  A 1,909,910  +  B 1,909,910
+                         A+B total = 10,000,000
 
 Output:
-  phase_data/infant_A_10M.txt   (~1,451,754 words)
-  phase_data/toddler_A_10M.txt  (~1,774,123 words)
-  phase_data/child_A_10M.txt    (~1,774,120 words)
+  phase_data/infant_A_10M_v3.txt
+  phase_data/toddler_A_10M_v3.txt
+  phase_data/child_A_10M_v3.txt
 
 Usage:
   python scripts/11b_prepare_adaptive_A_10M.py
@@ -20,9 +26,9 @@ import random
 random.seed(42)
 
 TARGETS = {
-    "infant":  (1_451_754, "phase_data/infant_10M_v2.txt",  "phase_data/infant_A_10M.txt"),
-    "toddler": (1_774_123, "phase_data/toddler_10M_v2.txt", "phase_data/toddler_A_10M.txt"),
-    "child":   (1_774_120, "phase_data/child_10M_v2.txt",   "phase_data/child_A_10M.txt"),
+    "infant":  (1_180_180, "phase_data/infant_10M_v3.txt",  "phase_data/infant_A_10M_v3.txt"),
+    "toddler": (1_909_909, "phase_data/toddler_10M_v3.txt", "phase_data/toddler_A_10M_v3.txt"),
+    "child":   (1_909_910, "phase_data/child_10M_v3.txt",   "phase_data/child_A_10M_v3.txt"),
 }
 
 for phase, (target_words, src, dst) in TARGETS.items():

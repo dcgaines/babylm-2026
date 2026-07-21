@@ -84,18 +84,31 @@ print(f"  Training chunks: {n_chunks:,}")
 print(f"  Tokens per epoch: ~{n_chunks * BLOCK_SIZE:,}")
 print(f"  Total tokens across 10 epochs: ~{n_chunks * BLOCK_SIZE * 10:,}")
 
+# ─── Batch size: ALWAYS effective 256, regardless of #GPUs ──────────
+# per_device is fixed at 32 (the only size proven to fit — at vocab 16k /
+# seq 512 the loss upcasts a [bsz x 512 x 16000] logits tensor, so 128 OOMs).
+# Effective 256 is reached via gradient accumulation, adjusted for GPU count
+# so (per_device x n_gpu x grad_accum) == 256 on 1 or 2 GPUs. This permanently
+# prevents the silent DataParallel batch drift.
+import torch
+TARGET_EFFECTIVE_BATCH = 256
+PER_DEVICE_BSZ         = 32
+_n_gpu     = max(1, torch.cuda.device_count())
+GRAD_ACCUM = max(1, TARGET_EFFECTIVE_BATCH // (_n_gpu * PER_DEVICE_BSZ))
+print(f"Effective batch size: {PER_DEVICE_BSZ * _n_gpu * GRAD_ACCUM} "
+      f"(per_device={PER_DEVICE_BSZ} x n_gpu={_n_gpu} x grad_accum={GRAD_ACCUM})")
+
 # ─── Training configuration ─────────────────────────────────────────
 training_args = TrainingArguments(
     output_dir              = OUTPUT_DIR,
-    overwrite_output_dir    = True,
     num_train_epochs        = 10,             # BabyLM 2026 max
-    per_device_train_batch_size = 32,
-    gradient_accumulation_steps = 1,
+    per_device_train_batch_size = PER_DEVICE_BSZ,
+    gradient_accumulation_steps = GRAD_ACCUM,
     learning_rate           = 3e-4,
-    warmup_steps            = 500,
+    warmup_ratio            = 0.05,           # ratio, not steps — adapts to batch 256
     weight_decay            = 0.1,
     lr_scheduler_type       = "cosine",
-    logging_steps           = 100,
+    logging_steps           = 50,
     save_steps              = 2000,
     save_total_limit        = 3,
     bf16                    = True,
@@ -110,7 +123,7 @@ trainer = Trainer(
     model           = model,
     args            = training_args,
     train_dataset   = lm_dataset["train"],
-    tokenizer       = tokenizer,
+    processing_class = tokenizer,
     data_collator   = data_collator,
 )
 

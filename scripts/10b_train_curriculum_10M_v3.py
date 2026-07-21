@@ -32,6 +32,20 @@ TOKENIZER_DIR = "tokenizers/baseline_16k_hf"
 BLOCK_SIZE    = 512
 ROOT_OUT      = "models/curriculum_babyllama_58m_10M_v3"
 
+# ─── Batch size: ALWAYS effective 256, regardless of #GPUs ──────────
+# per_device fixed at 32 (the only size proven to fit — at vocab 16k / seq 512
+# the loss upcasts a [bsz x 512 x 16000] logits tensor, so 128 OOMs). Effective
+# 256 is reached via gradient accumulation, adjusted for GPU count so
+# (per_device x n_gpu x grad_accum) == 256. Prevents the silent DataParallel
+# batch drift that gave the earlier run batch 64.
+import torch
+TARGET_EFFECTIVE_BATCH = 256
+PER_DEVICE_BSZ         = 32
+_n_gpu     = max(1, torch.cuda.device_count())
+GRAD_ACCUM = max(1, TARGET_EFFECTIVE_BATCH // (_n_gpu * PER_DEVICE_BSZ))
+print(f"Effective batch size: {PER_DEVICE_BSZ * _n_gpu * GRAD_ACCUM} "
+      f"(per_device={PER_DEVICE_BSZ} x n_gpu={_n_gpu} x grad_accum={GRAD_ACCUM})")
+
 PHASES = [
     ("phase1_infant",  "phase_data/infant_10M_v3.txt"),
     ("phase2_toddler", "phase_data/toddler_10M_v3.txt"),
@@ -43,21 +57,6 @@ print("Loading tokenizer ...")
 tokenizer = AutoTokenizer.from_pretrained(TOKENIZER_DIR)
 print(f"  Vocab size: {tokenizer.vocab_size}")
 
-def prepare_dataset(data_file):
-    raw = load_dataset("text", data_files={"train": data_file})
-    def tok_fn(batch):
-        return tokenizer(batch["text"], add_special_tokens=False,
-                         return_attention_mask=False,
-                         return_token_type_ids=False)
-    tokenized = raw.map(tok_fn, batched=True,
-                        remove_columns=["text"], num_proc=4)
-    def group(examples):
-        concat = sum(examples["input_ids"], [])
-        total_length = (len(concat) // BLOCK_SIZE) * BLOCK_SIZE
-        chunks = [concat[i:i+BLOCK_SIZE] for i in range(0, total_length, BLOCK_SIZE)]
-        return {"input_ids": chunks, "labels": [c.copy() for c in chunks]}
-    lm = tokenized.map(group, batched=True, num_proc=4)
-    return lm["train"]
 
 def build_fresh_model():
     print("Building BabyLlama-58M from scratch ...")
@@ -115,13 +114,13 @@ for phase_idx, (phase_name, data_file) in enumerate(PHASES, start=1):
     training_args = TrainingArguments(
         output_dir                  = out_dir,
         num_train_epochs            = 10,
-        per_device_train_batch_size = 32,
-        gradient_accumulation_steps = 1,
+        per_device_train_batch_size = PER_DEVICE_BSZ,
+        gradient_accumulation_steps = GRAD_ACCUM,
         learning_rate               = 3e-4,
-        warmup_steps                = 200 if phase_idx == 1 else 50,
+        warmup_ratio                = 0.05,      # ratio, not steps — adapts to batch 256
         weight_decay                = 0.1,
         lr_scheduler_type           = "cosine",
-        logging_steps               = 100,
+        logging_steps               = 50,
         save_steps                  = 2000,
         save_total_limit            = 3,
         bf16                        = True,
