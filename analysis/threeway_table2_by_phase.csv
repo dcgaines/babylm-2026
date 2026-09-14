@@ -1,0 +1,7 @@
+Teacher,Phase,Sentences,Grammatically correct,Grammatically correct %,Coherent but with errors,Coherent but with errors %,Incoherent,Incoherent %
+Qwen,Infant,30000,11524,38.41,378,1.26,18097,60.32
+Qwen,Toddler,30000,12273,40.91,557,1.86,17167,57.22
+Qwen,Child,30000,12291,40.97,673,2.24,17034,56.78
+Llama,Infant,30000,804,2.68,276,0.92,28725,95.75
+Llama,Toddler,30000,924,3.08,319,1.06,28603,95.34
+Llama,Child,30000,1070,3.57,544,1.81,28255,94.18

@@ -1,0 +1,6 @@
+Category,Qwen n,Qwen %,Llama n,Llama %
+Grammatically correct,36088,40.1,2798,3.11
+Coherent but with errors,1608,1.79,1139,1.27
+Incoherent,52298,58.11,85583,95.09
+Unparsed,6,0.01,480,0.53
+Total,90000,100.0,90000,100.0

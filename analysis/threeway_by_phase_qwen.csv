@@ -1,0 +1,4 @@
+phase,Grammatically correct,Coherent but with errors,Incoherent,Unparsed
+infant,38.41,1.26,60.32,0.0
+toddler,40.91,1.86,57.22,0.01
+child,40.97,2.24,56.78,0.01
