@@ -42,6 +42,61 @@ The trained models are on the Hugging Face Hub:
 1) `ksu-help/babylm2026-strict-small-baseline-ep5`
 2) `ksu-help/babylm2026-strict-small-fixed-ep5`
 3) `ksu-help/babylm2026-strict-small-adaptive-synth-ep5`
+4) `ksu-help/babylm2026-strict-small-synthetic-baseline-ep5`
+5) `ksu-help/babylm2026-strict-small-adaptive-lr3e-4-ep5`
+
+## Additional models
+
+Two further models isolate specific factors in the comparison above.
+
+**Synthetic baseline (shuffled).** Trained on the same 9,999,997-word synthetic corpus as the
+fixed curriculum, but merged and shuffled at the sentence level instead of presented as ordered
+stages. Architecture, tokenizer, sequence handling, batch size, learning rate, schedule, epochs
+and seed are identical to the baseline, so the comparison isolates data source and ordering.
+
+```bash
+python scripts/28_train_synthetic_shuffled_baseline.py --epochs 5
+```
+
+**Adaptive curriculum with matched learning rate.** The reported adaptive model uses 3e-4 in the
+foundation phase and 1e-4 in the feedback phase. This variant uses 3e-4 in both, so the
+feedback-phase learning rate is not a confound. It also records the full student-to-teacher
+mapping: every student sentence is written with an id, and every teacher correction is stored
+against the sentence that produced it, with a flag showing whether it entered training.
+
+```bash
+python scripts/29_train_adaptive_mapped.py --a_variant synth \
+  --a_lr 3e-4 --b_lr 3e-4 --a_epochs 5 --b_epochs 5
+```
+
+Mapping outputs in `phase_data/`:
+
+| Pattern | Files | Contents |
+|---|---|---|
+| `*lrA3e-4B3e-4*_students.jsonl` | 30 | 90,000 student sentences with `id`, `phase`, `iteration` |
+| `*lrA3e-4B3e-4*_pairs.jsonl` | 60 | 615,675 teacher corrections keyed to `student_id`, each with a `kept` flag |
+
+## Teacher rating of student output
+
+Every one of the 90,000 sentences the student generated during adaptive feedback was classified
+by both teacher models into three categories: *Grammatically correct*, *Incoherent*, or
+*Coherent but with errors*. The prompt gives the three category names and twelve worked examples
+with no further definition. Decoding is greedy.
+
+```bash
+python scripts/32_rate_three_way.py --teacher qwen  --gpu 0
+python scripts/32_rate_three_way.py --teacher llama --gpu 1
+python analysis/threeway_full_summary.py
+```
+
+| Output | Contents |
+|---|---|
+| `analysis/threeway_full_qwen.jsonl` | Qwen labels and raw replies, all 90,000 |
+| `analysis/threeway_full_llama.jsonl` | Llama labels and raw replies, all 90,000 |
+| `analysis/threeway_all_90k.csv` | both teachers merged, one row per sentence |
+| `analysis/threeway_table1_overall.csv` | overall counts and percentages |
+| `analysis/threeway_table2_by_phase.csv` | the same split by curriculum phase |
+| `analysis/threeway_by_iteration_*.csv` | percentage correct per feedback iteration |
 
 ## Data-cleaning pipeline
 
